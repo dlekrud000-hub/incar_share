@@ -2,146 +2,114 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>공동계약 확인서</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div id="control-buttons">
-        <input type="file" id="excel-file-input" accept=".xlsx, .xls, .csv">
-        <button id="upload-button">엑셀 파일로 자동 입력</button>
-
-                <button id="download-excel-button">엑셀 양식 다운로드</button>
-        <div id="excel-download-links" style="display: none;">
-            <a href="공동계약확인서_업로드양식(수기).xlsx" download>📄 수기 양식</a>
-            <a href="공동계약확인서_업로드양식(자동).xlsx" download>📄 자동 양식(함수포함)</a>
-
-        </div>
-        <button id="download-empty-form-button">빈양식 다운로드</button>
-        <div id="empty-form-download-links" style="display: none;">
-            <a href="공동계약확인서.pdf" download target="_blank">📄 빈양식 PDF</a>
-            <a href="공동계약확인서.docx" download>📄 빈양식 워드(docx)</a>
+    <!-- ===== 상단 툴바 ===== -->
+    <header id="topbar">
+        <div class="brand">
+            <strong>공동계약 확인서</strong>
+            <span class="sub">생성 · 검증 · 출력</span>
         </div>
 
-<button id="reset-button">정보 초기화</button>
-        <button id="prev-button" disabled>이전 계약</button>
-        <button id="next-button" disabled>다음 계약</button>
+        <div class="tools">
+            <input type="file" id="excel-file-input" accept=".xlsx,.xls,.csv" hidden>
+            <button id="upload-button" class="btn primary">엑셀 불러오기</button>
+            <button id="add-button" class="btn">+ 새 계약</button>
 
-        <button id="save-pdf-button">PDF로 저장</button> 
-    
-    </div>
-
-    <div class="container">
-        <h1>공동계약 확인서</h1>
-        
-        <h2>1. 대상 계약</h2>
-        <div class="table-container">
-            <table>
-                <thead>
-                    <tr>
-                        <th>보험사</th>
-                        <th>증권번호</th>
-                        <th>계약확정일</th>
-                        <th>계약자</th>
-                        <th>피보험자</th>
-                        <th>월 보험료</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><input type="text" id="insurance-company"></td>
-                        <td><input type="text" id="policy-number" class="resizable-text-input"></td>
-                        <td><input type="text" id="contract-date" class="resizable-text-input"></td>
-                        <td><input type="text" id="contractor" class="resizable-text-input"></td>
-                        <td><input type="text" id="insured" class="resizable-text-input"></td>
-                        <td><input type="text" id="monthly-premium" class="resizable-text-input"></td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-        
-        <h2>2. 계약 기여율</h2>
-        <div class="table-container">
-            <table class="contribution-table">
-            <table>
-                <thead>
-                    <tr>
-                        <th>구분</th>
-                        <th>기여율(%)</th>
-                        <th>사원번호</th>
-                        <th>성명</th>
-                        <th>서명</th>
-                    </tr>
-                </thead>
-                <tbody id="member-table-body">
-                    <tr>
-                        <td>주 모집자</td>
-                        <td><input type="text" class="contribution-rate"></td>
-                        <td><input type="text"></td>
-                        <td><input type="text" class="resizable-text-input"></td>
-                        <td><input type="text"></td>
-                    </tr>
-                    <tr>
-                        <td>공동모집자(1)</td>
-                        <td><input type="text" class="contribution-rate"></td>
-                        <td><input type="text"></td>
-                        <td><input type="text" class="resizable-text-input"></td>
-                        <td><input type="text"></td>
-                    </tr>
-                    <tr>
-                        <td>공동모집자(2)</td>
-                        <td><input type="text" class="contribution-rate"></td>
-                        <td><input type="text"></td>
-                        <td><input type="text" class="resizable-text-input"></td>
-                        <td><input type="text"></td>
-                    </tr>
-                    <tr>
-                        <td>공동모집자(3)</td>
-                        <td><input type="text" class="contribution-rate"></td>
-                        <td><input type="text"></td>
-                        <td><input type="text" class="resizable-text-input"></td>
-                        <td><input type="text"></td>
-                    </tr>
-                    <tr>
-                        <td>공동모집자(4)</td>
-                        <td><input type="text" class="contribution-rate"></td>
-                        <td><input type="text"></td>
-                        <td><input type="text" class="resizable-text-input"></td>
-                        <td><input type="text"></td>
-                    </tr>
-                    <tr>
-                        <td>공동모집자(5)</td>
-                        <td><input type="text" class="contribution-rate"></td>
-                        <td><input type="text"></td>
-                        <td><input type="text" class="resizable-text-input"></td>
-                        <td><input type="text"></td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-        
-        <p><b>3. 기타</b></p>
-        <ul class="guidelines">
-            <li> 1 ) 상기 계약에 관한 제반 사항은 영업지원기준 및 영업가족 공동계약 규정에 따른다.</li>
-            <li> 2 ) 공동계약 모집자 수는 최대 5명으로 하며, 모집자 간 기여율은 자율적으로 설정한다.</li>
-            <li> 3 ) 주 모집자의 기여율은 계약에 참여한 모집자 중 가장 높아야 한다.</li>
-            <li>    (단, 기여율은 5% 단위로 설정한다.)</li>
-            <li> 4 ) 계약 기여율에 따른 수수료 분배는 모집 수수료에 한한다. (제 시상, 시책 제외)</li>
-            <li> 5 ) 공동계약 건의 무효, 해지, 취소, 청약철회, 감액 등의 사유로 기지급 수수료 환수 발생 시,</li>
-            <li>    계약 기여율에 비례하여 환수 책임을 적용한다.</li>
-            <li> 6 ) 공동 모집자 변경 불가 (사유 불문)</li>
-        </ul>
-        
-        <div class="signature-section-wrapper">
-            <div class="signature-section">
-                <p><span id="display-date">0000년 00월 00일</span></p>
-                <p>인카금융서비스(주)</p>
-                <p><span class="sign-box"><input type="text" id="branch-name" value="##사업단or본부or지점"></span> </p>
-                <p><span class="sign-box"><input type="text" id="branch-name-2" value="사업단장or본부장or지점장 ###"></span> (인)</p>
+            <div class="dd">
+                <button class="btn" data-dd="dd-forms">양식 다운로드 ▾</button>
+                <div class="dd-menu" id="dd-forms">
+                    <span class="dd-label">엑셀 업로드 양식</span>
+                    <a href="공동계약확인서_업로드양식(수기).xlsx" download>수기 양식 (.xlsx)</a>
+                    <a href="공동계약확인서_업로드양식(자동).xlsx" download>자동 양식 · 함수포함 (.xlsx)</a>
+                    <span class="dd-label">손으로 쓰는 빈 양식</span>
+                    <a href="공동계약확인서.pdf" download target="_blank">빈양식 PDF</a>
+                    <a href="공동계약확인서.docx" download>빈양식 워드 (.docx)</a>
+                </div>
             </div>
+
+            <div class="dd">
+                <button class="btn primary" data-dd="dd-pdf" id="pdf-menu-button">PDF 저장 ▾</button>
+                <div class="dd-menu right" id="dd-pdf">
+                    <button data-pdf="current">현재 계약만 PDF</button>
+                    <button data-pdf="merged">전체를 PDF 1개로 (일괄 인쇄용)</button>
+                    <button data-pdf="zip">전체를 건별 PDF로 (ZIP)</button>
+                    <label class="dd-check"><input type="checkbox" id="skip-error"> 오류 있는 건은 빼고 저장</label>
+                </div>
+            </div>
+
+            <button id="export-button" class="btn" title="공동계약 업로드 양식(보험종목·보험사코드·증권번호·사원번호·배분율)으로 내보냅니다">전산반영 엑셀</button>
+            <button id="reset-button" class="btn ghost">초기화</button>
         </div>
+    </header>
+
+    <div id="app">
+        <!-- ===== 왼쪽: 계약 목록 ===== -->
+        <aside id="sidebar">
+            <div class="summary" id="summary"></div>
+            <input type="search" id="search" placeholder="증권번호 · 이름 · 보험사 검색">
+            <div class="filters" role="tablist">
+                <button data-filter="all" class="on">전체</button>
+                <button data-filter="error">오류</button>
+                <button data-filter="warn">확인</button>
+                <button data-filter="ok">정상</button>
+            </div>
+            <ol id="contract-list"></ol>
+            <div id="drop-hint">엑셀 파일을 화면에 끌어다 놓아도 불러올 수 있어요.<br>데이터는 이 브라우저 안에서만 처리되고 서버로 전송되지 않습니다.</div>
+        </aside>
+
+        <!-- ===== 가운데: A4 문서 ===== -->
+        <main id="center">
+            <div class="pager">
+                <button id="prev-button" class="btn small" title="이전 계약 (←)">◀ 이전</button>
+                <span id="pager-text">1 / 1</span>
+                <button id="next-button" class="btn small" title="다음 계약 (→)">다음 ▶</button>
+            </div>
+            <div id="doc-wrap"></div>
+        </main>
+
+        <!-- ===== 오른쪽: 검증 · 설정 ===== -->
+        <aside id="panel">
+            <section>
+                <h3>규정 검증</h3>
+                <div id="checks"></div>
+            </section>
+            <section>
+                <h3>출력 설정 <small>(전체 계약에 적용)</small></h3>
+                <label class="field">하단 날짜
+                    <select id="date-mode">
+                        <option value="contract">계약확정일 기준</option>
+                        <option value="today">오늘 날짜 (작성일)</option>
+                        <option value="blank">공란 (수기 기재)</option>
+                    </select>
+                </label>
+                <label class="field">소속 (사업단/본부/지점)
+                    <input type="text" id="branch-name" placeholder="예) 강남사업단">
+                </label>
+                <label class="field">관리자 (직책 성명)
+                    <input type="text" id="branch-name-2" placeholder="예) 사업단장 홍길동">
+                </label>
+            </section>
+            <section>
+                <button id="delete-button" class="btn ghost danger wide">현재 계약 삭제</button>
+            </section>
+        </aside>
     </div>
+
+    <!-- PDF 렌더링용 숨김 영역 -->
+    <div id="render-stage" aria-hidden="true"></div>
+
+    <!-- 진행 상황 / 알림 -->
+    <div id="progress" hidden><div class="box"><p id="progress-text">PDF 만드는 중…</p><div class="bar"><i id="progress-bar"></i></div></div></div>
+    <div id="toasts"></div>
+    <div id="drop-overlay" hidden><p>여기에 놓으면 엑셀을 불러옵니다</p></div>
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <script src="script.js"></script>
 </body>
